@@ -1,9 +1,11 @@
 package TorrentFile;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import Parser.*;
+import Peer.Peer;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -13,6 +15,9 @@ public class TorrentFile {
 
     private String announce;
     private Info info;
+
+    List<Peer> peers;
+    Response resp;
 
     public TorrentFile() {};
     public TorrentFile(String announce, Info info) {
@@ -85,4 +90,5 @@ public class TorrentFile {
             this.info = info;
         }
     }
+
 }

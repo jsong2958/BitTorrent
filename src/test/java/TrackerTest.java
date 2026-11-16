@@ -24,7 +24,6 @@ import TorrentFile.Tracker;
 public class TrackerTest {
 
     private TorrentFile torrent;
-    private Tracker tracker;
     private byte[] in;
 
     @BeforeEach
@@ -37,7 +36,6 @@ public class TrackerTest {
         }
 
         this.torrent = new TorrentFile(in);
-        this.tracker = new Tracker(torrent);
 
     }
 
@@ -54,7 +52,7 @@ public class TrackerTest {
     void buildTrackerURLTest() {
         byte[] peerID = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
         int port = 6882;
-        String url = tracker.buildTrackerURL(peerID, port);
+        String url = Tracker.buildTrackerURL(torrent, peerID, port);
 
         String expectedURL = "http://bttracker.debian.org:6969/announce?info_hash=z%CF%8F%B5%90%B2%06%0D%D9%C3%14n%F7p%16%9DY43%B0&peer_id=%01%02%03%04%05%06%07%08%09%0A%0B%0C%0D%0E%0F%10%11%12%13%14&port=6882&uploaded=0&downloaded=0&left=792723456&compact=1";
         assertEquals(expectedURL, url);
@@ -65,7 +63,7 @@ public class TrackerTest {
         byte[] peerID = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
         int port = 6882;
 
-        String trackerURL = tracker.buildTrackerURL(peerID, port);
+        String trackerURL = Tracker.buildTrackerURL(torrent, peerID, port);
         HttpClient client = HttpClient.newHttpClient();
 
         HttpRequest request = HttpRequest.newBuilder()

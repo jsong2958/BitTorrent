@@ -28,9 +28,4 @@ public class Message {
 
         return buffer;
     }
-
-    public void read() {
-        
-    }
-
 }

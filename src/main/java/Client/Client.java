@@ -7,6 +7,7 @@ import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 
+import Handshake.Handshake;
 import Peer.Peer;
 
 public class Client {
@@ -24,16 +25,12 @@ public class Client {
                 new InetSocketAddress(ip, peer.getPort()),
                 3000
             );
-            
-
-        } catch (SocketTimeoutException e) {
-            return;
-        } catch (UnknownHostException e) {
-            e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();
-        }
+            return;
+        } 
+
+
 
     }
-    
 }

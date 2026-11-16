@@ -14,9 +14,9 @@ public class Handshake {
     private byte[] infoHash;
     private byte[] peerID;
 
-    public Handshake() {
-        this.infoHash = null;
-        this.peerID = null;
+    public Handshake(byte[] infoHash, byte[] peerID) {
+        this.infoHash = infoHash;
+        this.peerID = peerID;
     }
 
     public byte[] build() {
@@ -40,10 +40,4 @@ public class Handshake {
 
         return buffer;
     }
-
-    public void read() {
-
-    }
-
-
 }
