@@ -24,7 +24,6 @@ public class Client {
         Socket socket = new Socket();
         
         try {
-
             socket.connect(
                 new InetSocketAddress(
                     InetAddress.getByAddress(peer.getIp()), 
@@ -41,6 +40,7 @@ public class Client {
             this.peer = peer;
             this.peerID = peerID;
             this.infoHash = infoHash;
+            
 
         } catch (IOException e) {
             e.printStackTrace();

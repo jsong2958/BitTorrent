@@ -16,14 +16,12 @@ public class TorrentFile {
     private String announce;
     private Info info;
 
+    byte[] peerID; //random
     List<Peer> peers;
     Response resp;
 
     public TorrentFile() {};
-    public TorrentFile(String announce, Info info) {
-        this.announce = announce;
-        this.info = info;
-    }
+
     public TorrentFile(byte[] in) {
         setFile(in);
     }
