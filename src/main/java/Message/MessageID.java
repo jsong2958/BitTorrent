@@ -17,6 +17,16 @@ public enum MessageID {
         this.id = (byte) id;
     }
 
+    public static MessageID fromID(byte id) {
+        MessageID message = null;
+        for (MessageID messageID : values()) {
+            if (messageID.id == id) {
+                message = messageID;
+            }
+        }
+        return message;
+    }
+
     public byte getID() {
         return id;
     }
